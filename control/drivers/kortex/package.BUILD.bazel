@@ -1,0 +1,72 @@
+# -*- bazel -*-
+
+
+# The Kortex library places headers into several subdirectories.
+
+# client  client_stubs
+cc_library(
+    name = "google_protobuf",
+    hdrs = glob([
+        "include/google/**/*.h",
+    ]),
+    strip_include_prefix = "include",
+)
+
+cc_library(
+    name = "messages",
+    hdrs = glob([
+        "include/messages/*.h",
+    ]),
+    deps = [":google_protobuf"],
+    strip_include_prefix = "include/messages",
+)
+
+cc_library(
+    name = "common",
+    hdrs = glob([
+        "include/common/*.h",
+    ]),
+    deps = [":messages"],
+    copts = ["-D_OS_UNIX"],
+    strip_include_prefix = "include/common",
+)
+
+cc_library(
+    name = "client_stubs",
+    hdrs = glob([
+        "include/client_stubs/*.h",
+    ]),
+    deps = [
+        ":common",
+        ":messages",
+    ],
+    strip_include_prefix = "include/client_stubs",
+)
+
+cc_library(
+    name = "client",
+    hdrs = glob([
+        "include/client/*.h",
+    ]),
+    deps = [
+        ":client_stubs",
+        ":common",
+        ":messages",
+    ],
+    strip_include_prefix = "include/client",
+)
+
+cc_library(
+    name = "kortex",
+    deps = [
+        ":common",
+        ":client",
+        ":client_stubs",
+        ":messages",
+    ],
+    # There is also a "without protobuf" version of this library,
+    # presumably for use in the event that it collides with another
+    # copy of protobuf.
+    srcs = ["lib/release/libKortexApiCpp.a"],
+    visibility = ["//visibility:public"],
+)

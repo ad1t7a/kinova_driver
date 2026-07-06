@@ -1,0 +1,21 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "kinova_torque_control_main",
+    srcs = ["kinova_torque_control_main.cc"],
+    data = [
+        "//control/configs:all_files",
+        "//control/robots:all_robots",
+    ],
+    deps = [
+        "//control/context:system_context",
+        "//control/controllers:multiobjective_controller",
+        "//control/primitives:primitive_runner",
+        "//control/drivers:kinova_gen3_arm",
+        "@bazel_tools//tools/cpp/runfiles",
+        "@drake//common",
+        "@gflags",
+        "@drake//geometry:meshcat",
+    ],
+    linkstatic = True,
+)

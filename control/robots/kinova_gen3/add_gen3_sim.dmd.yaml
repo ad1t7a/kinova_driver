@@ -1,0 +1,18 @@
+directives:
+- add_model:
+    name: self
+    file: package://kalki_gen3_models/urdf/GEN3_URDF_V12_sphere_collision.urdf
+    default_joint_positions: {}
+
+- add_weld:
+    parent: world
+    child: self::base_link
+
+- add_model:
+    name: gripper
+    file: package://kalki_gen3_models/kinova_robotiq/robots/robotiq_arg85.urdf
+    default_joint_positions: {}
+
+- add_weld:
+    parent: self::end_effector_link
+    child: gripper::robotiq_85_base_link

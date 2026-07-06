@@ -1,0 +1,90 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "control",
+    srcs = ["control.cc"],
+    hdrs = ["control.h"],
+    deps = [
+        "//control/controllers:controller_types",
+        "//control/controllers:multiobjective_controller",
+        "//control/controllers:objective",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "primitive_data",
+    srcs = ["primitive_data.cc"],
+    hdrs = ["primitive_data.h"],
+    deps = [
+        "//control/controllers:objective_parameters",
+        "//control/context:io_context",
+        "//control/context:estimator_context",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "tape_model",
+    srcs = ["tape_model.cc"],
+    hdrs = ["tape_model.h"],
+    deps = [
+        "//control/primitives:primitive_data",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "primitive",
+    srcs = ["primitive.cc"],
+    hdrs = ["primitive.h"],
+    deps = [
+        "//control/primitives:primitive_data",
+        "//control/primitives:control",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "hold_primitive",
+    srcs = ["hold_primitive.cc"],
+    hdrs = ["hold_primitive.h"],
+    deps = [
+        "//control/primitives:primitive",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "home_primitive",
+    srcs = ["home_primitive.cc"],
+    hdrs = ["home_primitive.h"],
+    deps = [
+        "//control/primitives:primitive",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "move_joints_primitive",
+    srcs = ["move_joints_primitive.cc"],
+    hdrs = ["move_joints_primitive.h"],
+    deps = [
+        "//control/primitives:primitive",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "primitive_runner",
+    srcs = ["primitive_runner.cc"],
+    hdrs = ["primitive_runner.h"],
+    deps = [
+        "//control/primitives:tape_model",
+        "//control/primitives:primitive",
+        "//control/primitives:hold_primitive",
+        "//control/primitives:home_primitive",
+        "//control/primitives:move_joints_primitive",
+    ],
+    visibility = ["//visibility:public"],
+)

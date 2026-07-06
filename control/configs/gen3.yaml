@@ -1,0 +1,74 @@
+Hold:
+  Name: Hold
+  Type: kHold
+  Controller:
+    Name: MultiObjectiveController
+    Tasks:
+      - Name: JointLimit
+        ObjectiveType: JOINTLIMIT
+        Priority: 0
+        Kp: [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+        Ki: [0, 0, 0, 0, 0, 0, 0, 0]
+        Kd: [50, 50, 50, 50, 50, 50, 50, 50]
+        Margin: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      - Name: JointPosture
+        ObjectiveType: POSTURE
+        Priority: 0
+        Kp: [500, 500, 500, 500, 500, 500, 500, 300]
+        Ki: [0, 0, 0, 0, 0, 0, 0, 0]
+        Kd: [10, 10, 10, 10, 10, 10, 10, 100]
+  Parameters:
+    InputParameters: []
+    OutputParameters: []
+    TransitionParameters: []
+
+Home:
+  Name: Home
+  Type: kHome
+  Controller:
+    Name: MultiObjectiveController
+    Tasks:
+      - Name: JointLimit
+        ObjectiveType: JOINTLIMIT
+        Priority: 0
+        Kp: [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+        Ki: [0, 0, 0, 0, 0, 0, 0, 0]
+        Kd: [50, 50, 50, 50, 50, 50, 50, 50]
+        Margin: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      - Name: JointPosture
+        ObjectiveType: POSTURE
+        Priority: 0
+        Kp: [500, 500, 500, 500, 500, 500, 500, 1000]
+        Ki: [0, 0, 0, 0, 0, 0, 0, 0]
+        Kd: [10, 10, 10, 10, 10, 10, 10, 100]
+  Parameters:
+    InputParameters:
+      - DefaultPositions: { type: VectorXd, value: [0.0, 0.3, 0.0, 2.2, 0.0, -0.5, -1.57, 0.7] }
+    OutputParameters: []
+    TransitionParameters: []
+
+MoveJoints:
+  Name: MoveJoints
+  Type: kMoveJoints
+  Controller:
+    Name: MultiObjectiveController
+    Tasks:
+      - Name: JointLimit
+        ObjectiveType: JOINTLIMIT
+        Priority: 0
+        Kp: [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]
+        Ki: [0, 0, 0, 0, 0, 0, 0, 0]
+        Kd: [50, 50, 50, 50, 50, 50, 50, 50]
+        Margin: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      - Name: JointPosture
+        ObjectiveType: POSTURE
+        Priority: 0
+        Kp: [100, 100, 100, 100, 100, 100, 100, 100]
+        Ki: [0, 0, 0, 0, 0, 0, 0, 0]
+        Kd: [20, 20, 20, 20, 20, 20, 20, 20]
+  Parameters:
+    InputParameters:
+      - GoalPosition: { type: VectorXd , value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] }
+      - Relative: { type: bool, value: false }
+    OutputParameters: []
+    TransitionParameters: []

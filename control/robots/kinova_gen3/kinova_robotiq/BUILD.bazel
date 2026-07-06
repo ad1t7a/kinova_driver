@@ -1,0 +1,7 @@
+package(default_visibility = ["//visibility:public"])
+
+# Ship *all* files (URDFs, meshes, textures, YAMLs) from this subtree.
+filegroup(
+    name = "all_files",
+    srcs = glob(["**/*"]),
+)

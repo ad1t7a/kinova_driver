@@ -1,0 +1,29 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "kinova_gen3_arm",
+    hdrs = ["kinova_gen3_arm.h"],
+    srcs = select({
+        "@platforms//os:linux": ["kinova_gen3_arm.cc"],
+        "//conditions:default": ["kinova_gen3_arm_stub.cc"],
+    }),
+    deps = select({
+        "@platforms//os:linux": [
+            "@kortex//:kortex",
+            "@drake//common",
+            "@drake//math",
+        ],
+        "//conditions:default": [
+            "@drake//common",
+            "@drake//math",
+        ],
+    }),
+    copts = select({
+        "@platforms//os:linux": [
+            "-D_OS_UNIX",
+            "-DKALKI_KORTEX_ENABLED",
+        ],
+        "//conditions:default": [],
+    }),
+    visibility = ["//visibility:public"],
+)

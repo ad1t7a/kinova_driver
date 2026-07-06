@@ -1,0 +1,31 @@
+# Copyright 2024 Kalki Robotics, Inc. All Rights Reserved.
+module(name = "kinova_driver")
+
+bazel_dep(name = "apple_support", version = "1.23.1")
+bazel_dep(name = "platforms", version = "0.0.8")
+bazel_dep(name = "rules_cc", version = "0.1.1")
+bazel_dep(name = "drake", version = "0.0.0")
+
+kortex = use_extension("@//control/drivers:default.bzl", "kortex")
+
+git_override(
+    module_name = "drake",
+    remote = "https://github.com/RobotLocomotion/drake.git",
+    tag = "v1.46.0",
+)
+
+drake_dep_repositories = use_extension(
+    "@drake//tools/workspace:default.bzl",
+    "drake_dep_repositories",
+)
+use_repo(
+    drake_dep_repositories,
+    "fmt",
+    "gflags",
+    "spdlog",
+)
+
+use_repo(
+    kortex,
+    "kortex",
+)

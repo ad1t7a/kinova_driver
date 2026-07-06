@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>kalki_gen3_models</name>
+  <version>0.0.0</version>
+  <description>
+    Robot descriptions for the kinova gen 3 robot arm.
+  </description>
+  <maintainer email="adigbhat@gmail.com">Aditya Bhat</maintainer>
+  <author>Aditya Bhat</author>
+  <license>N/A</license>
+</package>

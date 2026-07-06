@@ -1,0 +1,9 @@
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "all_robots",
+    srcs = [
+        "//control/robots/kinova_gen3:all_files",
+        "//control/robots/kinova_gen3/kinova_robotiq:all_files",
+    ],
+)

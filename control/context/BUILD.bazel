@@ -1,0 +1,43 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "io_context",
+    srcs = ["io_context.cc"],
+    hdrs = ["io_context.h"],
+    deps = [
+        "@drake//common",
+        "@drake//math",
+        "@drake//multibody/math",
+        "@drake//multibody/plant",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "estimator_context",
+    srcs = ["estimator_context.cc"],
+    hdrs = ["estimator_context.h"],
+    deps = [
+        "@drake//common",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "system_context",
+    srcs = ["system_context.cc"],
+    hdrs = ["system_context.h"],
+    deps = [
+        "@drake//common",
+        "@drake//math",
+        "@drake//multibody/plant",
+        "@drake//multibody/parsing",
+        "@drake//planning",
+        "@drake//geometry:scene_graph",
+        "//control/context:io_context",
+        "//control/context:estimator_context",
+        "//control/controllers:controller",
+        "//control/primitives:primitive_runner",
+    ],
+    visibility = ["//visibility:public"],
+)

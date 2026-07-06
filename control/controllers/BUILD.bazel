@@ -1,0 +1,77 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "controller_types",
+    srcs = ["controller_types.cc"],
+    hdrs = ["controller_types.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "controller",
+    srcs = ["controller.cc"],
+    hdrs = ["controller.h"],
+    deps = [
+        "//control/context:io_context",
+        "//control/context:estimator_context",
+        "@drake//multibody/plant",
+        "@drake//systems/analysis",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "multiobjective_controller",
+    srcs = ["multiobjective_controller.cc"],
+    hdrs = ["multiobjective_controller.h"],
+    deps = [
+        "//control/controllers:controller",
+        "//control/controllers:objective",
+        "//control/controllers:objective_joint_limit",
+        "//control/controllers:objective_posture",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "objective_parameters",
+    srcs = ["objective_parameters.cc"],
+    hdrs = ["objective_parameters.h"],
+    deps = [
+        "@drake//common",
+        "@drake//common/yaml",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "objective_posture",
+    srcs = ["objective_posture.cc"],
+    hdrs = ["objective_posture.h"],
+    deps = [
+        "//control/controllers:objective",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "objective",
+    srcs = ["objective.cc"],
+    hdrs = ["objective.h"],
+    deps = [
+        "//control/controllers:objective_parameters",
+        "//control/context:estimator_context",
+        "@drake//multibody/plant",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "objective_joint_limit",
+    srcs = ["objective_joint_limit.cc"],
+    hdrs = ["objective_joint_limit.h"],
+    deps = [
+        "//control/controllers:objective",
+    ],
+    visibility = ["//visibility:public"],
+)
