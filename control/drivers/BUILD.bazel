@@ -18,10 +18,10 @@ cc_library(
             "@drake//math",
         ],
     }),
-    copts = select({
+    defines = select({
         "@platforms//os:linux": [
-            "-D_OS_UNIX",
-            "-DKALKI_KORTEX_ENABLED",
+            "_OS_UNIX",
+            "KALKI_KORTEX_ENABLED",
         ],
         "//conditions:default": [],
     }),

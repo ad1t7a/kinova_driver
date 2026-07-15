@@ -1,0 +1,5 @@
+# Drake requires C++23. When Drake is the main Bazel module its own
+# tools/bazel.rc sets this, but that file is not inherited when Drake is
+# consumed as a bazel_dep, so we must set it ourselves.
+build --cxxopt=-std=c++23
+build --host_cxxopt=-std=c++23
